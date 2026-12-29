@@ -4,9 +4,9 @@
    scarica la nuova build al primo avvio con rete e butta la vecchia.
    Tutto da cache, poi rete: i file hanno l'impronta nel nome, quindi una copia in cache non è mai
    vecchia; index.html si aggiorna perché arriva con la cache della nuova versione. */
-const VERSIONE = '897ab8f85e37';
+const VERSIONE = 'f3ccda0fda75';
 const CACHE = `procuratore-${VERSIONE}`;
-const DA_SALVARE = ["./assets/archivo-extra-wdth-italic-C-8UMlAa.woff2","./assets/archivo-extra-wdth-normal-BQFh15pT.woff2","./assets/archivo-latin-wdth-italic-rQXPXRK4.woff2","./assets/archivo-latin-wdth-normal-BiZWqQLQ.woff2","./assets/index-BE-HsUdu.css","./assets/index-CUowi6sN.js","./assets/scena_ufficio_sfocata-Dto7E684.webp","./icone/apple-touch-icon.png","./icone/favicon-64.png","./icone/icona-192.png","./icone/icona-512.png","./icone/icona-maskable-512.png","./index.html","./manifest.webmanifest"];
+const DA_SALVARE = ["./assets/archivo-extra-wdth-italic-C-8UMlAa.woff2","./assets/archivo-extra-wdth-normal-BQFh15pT.woff2","./assets/archivo-latin-wdth-italic-rQXPXRK4.woff2","./assets/archivo-latin-wdth-normal-BiZWqQLQ.woff2","./assets/index-BfcTRli2.js","./assets/index-D8lxN0wX.css","./assets/scena_ufficio_sfocata-Dto7E684.webp","./assets/web-EaUt0WUL.js","./icone/apple-touch-icon.png","./icone/favicon-64.png","./icone/icona-192.png","./icone/icona-512.png","./icone/icona-maskable-512.png","./index.html","./manifest.webmanifest"];
 const PAGINA = new URL('./index.html', self.registration.scope).href;
 
 self.addEventListener('install', (evento) => {
