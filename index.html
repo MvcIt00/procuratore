@@ -24,10 +24,30 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     <meta name="apple-mobile-web-app-title" content="Procuratore" />
-    <script type="module" crossorigin src="/procuratore/assets/index-t1QnHpd7.js"></script>
-    <link rel="stylesheet" crossorigin href="/procuratore/assets/index-CileLZgD.css">
+    <script type="module" crossorigin src="/procuratore/assets/index-iQqXBWnw.js"></script>
+    <link rel="stylesheet" crossorigin href="/procuratore/assets/index-C-WttxGp.css">
   </head>
   <body class="antialiased selection:bg-[var(--azione)] selection:text-[var(--azione-ink)]">
-    <div id="root"></div>
+    <div id="root"></div>
+    <!--
+      Solo nell'APK, in una versione scaricata dall'aggiornamento da solo (src/piattaforma/aggiornamentoApk.ts):
+      se dopo 8 secondi il gioco non ha disegnato niente, quella versione è rotta e si torna ai file nel
+      pacchetto. Qui e non nel modulo del gioco perché deve girare anche se il gioco si rompe mentre si carica.
+    -->
+    <script>
+      (function () {
+        var cap = window.Capacitor;
+        if (!cap || !cap.isNativePlatform || !cap.isNativePlatform() || !cap.Plugins || !cap.Plugins.WebView) return;
+        cap.Plugins.WebView.getServerBasePath().then(function (servito) {
+          if (!/\/aggiornamenti-apk\/[0-9a-f]{12}\/?$/.test(servito.path || '')) return;
+          setTimeout(function () {
+            var radice = document.getElementById('root');
+            if (radice && radice.childElementCount > 0) return;
+            console.error('Procuratore: la versione scaricata non parte, torno a quella nel pacchetto');
+            cap.Plugins.WebView.setServerAssetPath({ path: 'public' });
+          }, 8000);
+        });
+      })();
+    </script>
   </body>
 </html>

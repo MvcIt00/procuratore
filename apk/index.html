@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#05080d" />
+    <title>Procuratore</title>
+    <meta
+      name="description"
+      content="Parti dai campi di provincia come giovane procuratore di calcio, conquista la fiducia dei tuoi assistiti e scala le leghe fino all'élite d'Europa."
+    />
+    <meta property="og:title" content="Procuratore" />
+    <meta
+      property="og:description"
+      content="Parti dai campi di provincia come giovane procuratore di calcio, conquista la fiducia dei tuoi assistiti e scala le leghe fino all'élite d'Europa."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <!-- l'app installabile sul telefono: nome, icone, schermo intero -->
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <link rel="icon" type="image/png" href="/icone/favicon-64.png" />
+    <link rel="apple-touch-icon" href="/icone/apple-touch-icon.png" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="Procuratore" />
+    <script type="module" crossorigin src="/assets/index-D89j3amh.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B_hJzfjP.css">
+  </head>
+  <body class="antialiased selection:bg-[var(--azione)] selection:text-[var(--azione-ink)]">
+    <div id="root"></div>
+    <!--
+      Solo nell'APK, in una versione scaricata dall'aggiornamento da solo (src/piattaforma/aggiornamentoApk.ts):
+      se dopo 8 secondi il gioco non ha disegnato niente, quella versione è rotta e si torna ai file nel
+      pacchetto. Qui e non nel modulo del gioco perché deve girare anche se il gioco si rompe mentre si carica.
+    -->
+    <script>
+      (function () {
+        var cap = window.Capacitor;
+        if (!cap || !cap.isNativePlatform || !cap.isNativePlatform() || !cap.Plugins || !cap.Plugins.WebView) return;
+        cap.Plugins.WebView.getServerBasePath().then(function (servito) {
+          if (!/\/aggiornamenti-apk\/[0-9a-f]{12}\/?$/.test(servito.path || '')) return;
+          setTimeout(function () {
+            var radice = document.getElementById('root');
+            if (radice && radice.childElementCount > 0) return;
+            console.error('Procuratore: la versione scaricata non parte, torno a quella nel pacchetto');
+            cap.Plugins.WebView.setServerAssetPath({ path: 'public' });
+          }, 8000);
+        });
+      })();
+    </script>
+  </body>
+</html>
